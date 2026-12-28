@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Icingline: pipe any photo onto a cookie</title>
+<meta name="description" content="An iPhone app in the making for cookie decorators. Turn a photo into lines your piping tip can follow, then trace them on the cookie. Join the waitlist.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700;800&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--pink:#f8c3d6;--ink:#3a0d26;--soft:#6b3a53;--line:#1f3bff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pink);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif}
+h1,h2{font-family:Gabarito,Figtree,sans-serif;line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,62px);font-weight:800}h2{font-size:clamp(28px,4vw,40px)}p{margin:0;max-width:58ch}
+.w{max-width:1080px;margin:auto;padding:40px 20px;display:grid;gap:32px 56px;grid-template-columns:1fr 1fr;align-items:center}
+.t{display:grid;gap:18px}.white{background:#fff7fa}.top{align-items:start}
+svg{width:100%;height:auto;display:block}
+fieldset{border:0;padding:0;margin:0}legend,label b{font-weight:700;padding:0;display:block;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.seg span{display:grid;place-items:center;min-height:48px;padding:0 16px;border-radius:14px;background:#fce4ed;font-weight:600}
+.seg input:checked+span{background:var(--ink);color:#fff}.seg input:focus-visible+span,:focus-visible{outline:3px solid var(--line);outline-offset:2px}
+form{display:grid;gap:20px}input[type=email]{width:100%;min-height:54px;border-radius:14px;border:2px solid #b98099;background:#fff;color:var(--ink);font:inherit;padding:0 16px}
+button,.go{display:grid;place-items:center;min-height:56px;padding:0 24px;border:0;border-radius:16px;background:var(--line);color:#fff;font:700 17px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer;justify-self:start}
+form button{width:100%}button:disabled{opacity:.6}
+#msg{font-weight:700}#msg:empty{display:none}.fine{font-size:14px;color:var(--soft)}.fine a{color:inherit}
+.hp{position:absolute;left:-9999px}
+@media(max-width:760px){.w{grid-template-columns:minmax(0,1fr);padding:28px 20px}.pic{order:-1;max-width:330px;margin:auto;width:100%}}
+</style>
+</head>
+<body>
+<section><div class="w">
+<div class="t"><h1>Pipe any photo onto a cookie</h1>
+<p>Turn a customer’s pet, logo or lettering into lines your piping tip can follow. Then see those lines on the cookie through your iPhone, for every cookie in the set.</p>
+<a class="go" href="#join">Join the waitlist</a>
+<p class="fine">Icingline isn’t out yet. We’re asking decorators first, then building it.</p></div>
+<div class="pic t"><svg viewBox="0 0 200 200" role="img" aria-label="A cookie with a dog drawn as blue piping lines" stroke-linecap="round" stroke-linejoin="round"><circle cx="103" cy="107" r="91" fill="#dd8fae"/><circle cx="100" cy="100" r="91" fill="#a96a30"/><circle cx="99" cy="98" r="89" fill="#dc9f5c"/><circle cx="99" cy="98" r="80" fill="#fffdfb"/><g id="art" transform="translate(12 10) scale(.88)" fill="none" stroke="#1f3bff"></g></svg>
+<fieldset><legend>Try your piping tip</legend><div class="seg" id="tips"></div></fieldset></div>
+</div></section>
+<section class="white" id="join"><div class="w top">
+<div class="t"><h2>Would you use this on your next order?</h2>
+<p>Tell us, even if the answer is no. If enough decorators want it, we build it, and you hear first.</p>
+<p><b>Planned price:</b> $9.99 a month or $59.99 a year. No free version. Joining the list costs nothing and commits you to nothing.</p>
+<p class="fine"><b>Your privacy.</b> We store your email, your two answers and which of our videos brought you here. We use them only for Icingline news and to decide whether to build it. We don’t sell them. To be removed, or to ask us anything, write to <a href="mailto:icingline@gmail.com">icingline@gmail.com</a>.</p></div>
+<form id="f" novalidate>
+<fieldset><legend>Do you sell your cookies?</legend><div class="seg"><label><input type="radio" name="sells" value="yes"><span>Yes</span></label><label><input type="radio" name="sells" value="planning"><span>Planning to</span></label><label><input type="radio" name="sells" value="no"><span>No, for fun</span></label></div></fieldset>
+<fieldset><legend>At that price, would you buy it?</legend><div class="seg"><label><input type="radio" name="would_pay" value="yes"><span>Yes</span></label><label><input type="radio" name="would_pay" value="maybe"><span>Maybe</span></label><label><input type="radio" name="would_pay" value="no"><span>No</span></label></div></fieldset>
+<label><b>Email</b><input type="email" id="email" autocomplete="email" maxlength="254"></label>
+<label class="hp" aria-hidden="true">Leave empty<input id="site" tabindex="-1" autocomplete="off"></label>
+<button id="b">Join the waitlist</button><p id="msg" role="status"></p>
+</form></div></section>
+<script>
+{
+// Supabase project URL and publishable key. The key is public by design: visitors can only add a sign-up, never read the list.
+const API={url:'https://cyvrtfmwnsjrevzhhukm.supabase.co',key:'sb_publishable_NiLyLd7C2NmUoTEOSj1t8Q_tuecBr-U'};
+const P=[['M58 62C36 58 24 84 30 116C34 134 50 130 56 112M142 62C164 58 176 84 170 116C166 134 150 130 144 112M100 40C66 40 52 66 54 98C56 138 76 164 100 164C124 164 144 138 146 98C148 66 134 40 100 40ZM78 92a6 6 0 1 0 12 0a6 6 0 1 0-12 0M110 92a6 6 0 1 0 12 0a6 6 0 1 0-12 0M89 112C89 104 111 104 111 112C111 120 104 124 100 124C96 124 89 120 89 112Z',3],['M100 52C90 70 92 88 78 108C66 126 78 154 100 154C122 154 134 126 122 108C108 88 110 70 100 52ZM100 124V133C94 143 84 142 82 136M100 133C106 143 116 142 118 136',2],['M94 139C94 152 106 152 106 139M74 80C78 75 86 75 90 79M110 79C114 75 122 75 126 80',1.5],['M40 82C37 94 39 106 44 114M160 82C163 94 161 106 156 114M36 96L35 104M164 96L165 104M84 128h.5M80 133h.5M116 128h.5M120 133h.5M92 46L96 54M108 46L104 54',1]];
+const $=q=>document.querySelector(q);
+const draw=t=>{$('#art').innerHTML=P.filter(p=>p[1]>=t).map(p=>`<path d="${p[0]}" stroke-width="${1.4+t}"/>`).join('')};
+$('#tips').innerHTML=[1,1.5,2,3].map(t=>`<label><input type="radio" name="tip" value="${t}" ${t==1.5?'checked':''}><span>${t} mm</span></label>`).join('');
+$('#tips').addEventListener('change',e=>draw(+e.target.value));draw(1.5);
+const v=new URLSearchParams(location.search).get('v')||'';const src=/^[a-z0-9-]{1,24}$/.test(v)?v:'direct';
+const say=t=>{$('#msg').textContent=t};
+$('#f').addEventListener('submit',async e=>{e.preventDefault();
+ const d=new FormData(e.target),email=$('#email').value.trim().toLowerCase();
+ if(!d.get('sells')||!d.get('would_pay'))return say('Please answer both questions.');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$('#email').focus();return say('Check your email address, for example name@example.com.')}
+ if($('#site').value)return;
+ if(!API.url)return say('Sign-ups aren’t open yet. Nothing was saved.');
+ $('#b').disabled=true;say('Saving…');
+ try{const r=await fetch(API.url+'/rest/v1/waitlist',{method:'POST',headers:{apikey:API.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({email,sells:d.get('sells'),would_pay:d.get('would_pay'),source:src})});
+  if(!r.ok&&r.status!==409)throw 0;
+  $('#f').reset();say(r.status===409?'This email is already on the list.':'You’re on the list. We’ll email you when we decide.')}
+ catch{say('That didn’t save. Check your connection and try again.')}
+ $('#b').disabled=false});
+}
+</script>
+</body>
+</html>
